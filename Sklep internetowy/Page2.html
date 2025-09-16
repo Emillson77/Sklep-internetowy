@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sklep Elektroniczny - Strona 2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+        .product {
+            background-color: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin: 10px;
+            width: 200px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .product:hover {
+            transform: scale(1.05);
+        }
+        .product img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .product h3 {
+            margin: 10px 0;
+        }
+        .product p {
+            color: #333;
+            font-size: 16px;
+        }
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #007bff;
+        }
+        .btn {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .cart h2 {
+            margin-top: 0;
+        }
+        .cart ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .cart ul li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .cart ul li button {
+            background-color: red;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .cart ul li button:hover {
+            background-color: #d9534f;
+        }
+        .total {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .pagination a {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            margin: 0 5px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .pagination a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sklep Elektroniczny</h1>
+    </header>
+
+    <div class="container" id="productContainer">
+        <!-- Produkty będą dodawane dynamicznie przez JavaScript -->
+    </div>
+
+    <div class="pagination">
+        <a href="index.html">Strona Główna</a>
+        <a href="page2.html">Strona 2</a>
+    </div>
+
+    <div class="cart">
+        <h2>Koszyk</h2>
+        <ul id="cartItems"></ul>
+        <div class="total">Suma: 0 zł</div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        const products = [
+            { name: 'Smartphone XYZ', price: 899, image: 'https://prod-api.mediaexpert.pl/api/images/gallery_500_500/thumbnails/images/75/7525242/Smartfon-APPLE-iPhone-15-128GB-5G-6.1-Niebieski-1.jpg' },
+            { name: 'Laptop ABC', price: 2299, image: 'https://device.pl/hpeciai/a1d69d9c64636885526f5fa4a604fb2d/pol_pm_Lenovo-ThinkPad-X13-Gen-1-13-3-i5-10310U-16-GB-256-GB-FHD-Windows-11-Pro-Klasa-A-4379_1.webp' },
+            { name: 'Tablet Pro 10', price: 1199, image: 'https:' }
+            { name: 'Smartwatch 5000', price: 599, image: 'https://via.placeholder.com/200' },
+            { name: 'Słuchawki NoiseX', price: 299, image: 'https://via.placeholder.com/200' },
+            { name: 'Kamera 4K', price: 1499, image: 'https://via.placeholder.com/200' },
+            { name: 'Powerbank 50000mAh', price: 159, image: 'https://via.placeholder.com/200' },
+            { name: 'Głośnik Bluetooth', price: 399, image: 'https://via.placeholder.com/200' },
+            { name: 'Kamera Bezprzewodowa', price: 899, image: 'https://via.placeholder.com/200' },
+            { name: 'Zestaw Gamingowy', price: 2599, image: 'https://via.placeholder.com/200' },
+            { name: 'Router Wi-Fi 6', price: 299, image: 'https://via.placeholder.com/200' },
+            { name: 'Słuchawki VR', price: 1199, image: 'https://via.placeholder.com/200' },
+            { name: 'Laptop Gamingowy', price: 4799, image: 'https://via.placeholder.com/200' },
+            { name: 'Smartwatch XT', price: 699, image: 'https://via.placeholder.com/200' },
+            { name: 'Kamery bezpieczeństwa', price: 999, image: 'https://via.placeholder.com/200' }
+        ];
+
+        function addToCart(productName, productPrice) {
+            cart.push({ name: productName, price: productPrice });
+            updateCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const totalContainer = document.querySelector('.total');
+
+            cartItemsContainer.innerHTML = '';
+
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `${item.name} - ${item.price} zł <button onclick="removeFromCart(${index})">Usuń</button>`;
+                cartItemsContainer.appendChild(li);
+                total += item.price;
+            });
+
+            totalContainer.textContent = `Suma: ${total} zł`;
+        }
+
+        function displayProducts() {
+            const productContainer = document.getElementById('productContainer');
+            productContainer.innerHTML = ''; // Clear current products
+
+            // Wyświetl 15 produktów na stronie
+            const productsToDisplay = products;
+            productsToDisplay.forEach((product) => {
+                const productDiv = document.createElement('div');
+                productDiv.classList.add('product');
+                productDiv.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}">
+                    <h3>${product.name}</h3>
+                    <p>Nowoczesny produkt</p>
+                    <div class="price">${product.price} zł</div>
+                    <button class="btn" onclick="addToCart('${product.name}', ${product.price})">Dodaj do koszyka</button>
+                `;
+                productContainer.appendChild(productDiv);
+            });
+        }
+
+        // Wyświetlenie produktów na stronie 2
+        displayProducts();
+    </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koszyk - Sklep Elektroniczny</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .cart-item {
+            background-color: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin: 10px;
+            padding: 10px;
+            width: 400px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-item button {
+            background-color: red;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .cart-item button:hover {
+            background-color: #d9534f;
+        }
+        .total {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .btn {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .back-btn {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Twój Koszyk</h1>
+    </header>
+
+    <div class="container">
+        <div id="cartItems"></div>
+        <div class="total">Suma: 0 zł</div>
+        <button class="btn" onclick="location.href='index.html'">Kontynuuj zakupy</button>
+        <a href="index.html" class="back-btn">Powrót do strony głównej</a>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function updateCart() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const totalContainer = document.querySelector('.total');
+            cartItemsContainer.innerHTML = '';  // Clear current cart items
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.classList.add('cart-item');
+                cartItem.innerHTML = `
+                    <span>${item.name} - ${item.price} zł x ${item.quantity}</span>
+                    <div>
+                        <button onclick="decreaseQuantity(${index})">-</button>
+                        <button onclick="increaseQuantity(${index})">+</button>
+                        <button onclick="removeFromCart(${index})">Usuń</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItem);
+                total += item.totalPrice;
+            });
+
+            totalContainer.textContent = `Suma: ${total} zł`;
+            localStorage.setItem('cart', JSON.stringify(cart));  // Store cart in localStorage
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);  // Remove item from cart
+            updateCart();
+        }
+
+        function increaseQuantity(index) {
+            cart[index].quantity += 1;
+            cart[index].totalPrice = cart[index].price * cart[index].quantity;
+            updateCart();
+        }
+
+        function decreaseQuantity(index) {
+            if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+                cart[index].totalPrice = cart[index].price * cart[index].quantity;
+                updateCart();
+            }
+        }
+
+        // Update cart when page loads
+        updateCart();
+    </script>
+</body>
+</html>

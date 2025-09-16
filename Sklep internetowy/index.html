@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sklep Elektroniczny</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            background-image: url('technologia.jpg'); /* Tło ustawione na zdjęcie o nazwie technologia.jpg */
+            background-size: cover; /* Dopasowanie tła do ekranu */
+            background-position: center; /* Wyrównanie tła na środku */
+            background-attachment: fixed; /* Tło nie przesuwa się podczas przewijania */
+        }
+        header {
+            background-color: rgba(0, 0, 0, 0.5); /* Przezroczyste tło dla headera */
+            color: #fff;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+        .product {
+            background-color: rgba(255, 255, 255, 0.8); /* Lekko przezroczyste tło dla produktów */
+            box-shadow: 0 4px 6px rgba(185, 6, 6, 0.1);
+            border-radius: 8px;
+            margin: 10px;
+            width: 200px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .product:hover {
+            transform: scale(1.05);
+        }
+        .product img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .product h3 {
+            margin: 10px 0;
+        }
+        .product p {
+            color: #333;
+            font-size: 16px;
+        }
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #007bff;
+        }
+        .btn {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .pagination a {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            margin: 0 5px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .pagination a:hover {
+            background-color: #0056b3;
+        }
+        .go-to-page2-btn {
+            background-color: #0b7fd8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .go-to-page2-btn:hover {
+            background-color: #0d3a9b;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sklep Elektroniczny</h1>
+    </header>
+
+    <div class="container" id="productContainer">
+        <!-- Produkty będą dodawane dynamicznie przez JavaScript -->
+    </div>
+
+    <div class="pagination">
+        <a href="index.html">Strona Główna</a>
+        <a href="cart.html">Koszyk</a>
+    </div>
+
+    <!-- Dodany przycisk przekierowujący na page2 -->
+    <a href="page2.html" class="go-to-page2-btn">Przejdź do drugiej strony</a>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        const products = [
+            { name: 'Smartphone Iphone 16e', price: 899, image: 'https://prod-api.mediaexpert.pl/api/images/gallery_500_500/thumbnails/images/74/7487802/iPhone-16e-01.jpg' },
+            { name: 'Laptop Acer', price: 2299, image: 'https://prod-api.mediaexpert.pl/api/images/gallery_500_500/thumbnails/images/69/6999382/Laptop-ACER-Nitro-V-16-ANV16-41-NH.QP1EP.00P-nauczyciel.jpg' },
+            { name: 'Tablet Pro 10', price: 1199, image: 'https://prod-api.mediaexpert.pl/api/images/gallery_500_500/thumbnails/images/61/6174318/Tablet-LENOVO-Tab-M11-ZADA0024PL-01.jpg' },
+            { name: 'Smartwatch 5000', price: 599, image: 'https://prod-api.mediaexpert.pl/api/images/gallery_500_500/thumbnails/images/42/4245852/Smartwatch-VECTOR-SMART-Stylish-VCTR-34-01-BK-Czarny-skos.jpg' },
+            { name: 'Słuchawki NoiseX', price: 299, image: 'https://prod-api.mediaexpert.pl/api/images/gallery_500_500/thumbnails/images/18/1881219/Sluchawki-nauszne-BOSE-Headphones-700-Czarny-front__1.jpg' },
+            { name: 'Kamera 4K', price: 1499, image: 'https://prod-api.mediaexpert.pl/api/images/gallery_290_300/thumbnails/images/68/6832545/Kamera-sportowa-GOPRO-Hero-front-uchwyt.jpg' }
+        ];
+
+        function addToCart(productName, productPrice) {
+            const productIndex = cart.findIndex(item => item.name === productName);
+
+            if (productIndex > -1) {
+                // Jeśli produkt już istnieje w koszyku, zwiększ jego ilość
+                cart[productIndex].quantity += 1;
+                cart[productIndex].totalPrice = cart[productIndex].price * cart[productIndex].quantity;
+            } else {
+                // Jeśli produkt nie istnieje, dodaj go do koszyka
+                cart.push({
+                    name: productName,
+                    price: productPrice,
+                    quantity: 1,
+                    totalPrice: productPrice
+                });
+            }
+
+            // Zapisz koszyk w localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            alert(`${productName} dodano do koszyka!`);
+        }
+
+        function displayProducts() {
+            const productContainer = document.getElementById('productContainer');
+            productContainer.innerHTML = ''; // Clear current products
+
+            products.forEach((product) => {
+                const productDiv = document.createElement('div');
+                productDiv.classList.add('product');
+                productDiv.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}">
+                    <h3>${product.name}</h3>
+                    <p>Nowoczesny produkt</p>
+                    <div class="price">${product.price} zł</div>
+                    <button class="btn" onclick="addToCart('${product.name}', ${product.price})">Dodaj do koszyka</button>
+                `;
+                productContainer.appendChild(productDiv);
+            });
+        }
+
+        // Wyświetlenie produktów na stronie głównej
+        displayProducts();
+    </script>
+</body>
+</html>
